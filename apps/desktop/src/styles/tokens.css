@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --color-chassis-0: #0A0C0E;
+  --color-chassis-1: #111417;
+  --color-chassis-2: #171B20;
+  --color-chassis-3: #1E242B;
+
+  --color-grid-subtle: #252C34;
+  --color-grid-strong: #38424D;
+  --color-grid-focus: #E6EDF3;
+
+  --color-ink-primary: #E6EDF3;
+  --color-ink-secondary: #95A1AE;
+  --color-ink-muted: #5A6572;
+
+  --color-sig-nominal: #2AD678;
+  --color-sig-amber: #F5B700;
+  --color-sig-scram: #FF3B30;
+  --color-sig-active: #38BDF8;
+  --color-sig-oracle: #C084FC;
+
+  --color-tint-nominal: #142B22;
+  --color-tint-amber: #2B2412;
+  --color-tint-scram: #2E1618;
+  --color-tint-active: #142633;
+  --color-tint-oracle: #241930;
+
+  --radius-panel: 0px;
+  --radius-control: 2px;
+  --spacing-unit: 4px;
+}
+
+* {
+  box-shadow: none;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background-color: var(--color-chassis-1);
+  color: var(--color-ink-primary);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.telemetry-mono {
+  font-family: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}

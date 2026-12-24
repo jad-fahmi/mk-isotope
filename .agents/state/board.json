@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "project": "mk-isotope",
+  "updated_at": "2026-12-24T05:20:00Z",
+  "tickets": [
+    {
+      "id": "MKI-001",
+      "phase": 1,
+      "title": "Scaffold monorepo and portable repo governance contract",
+      "status": "done",
+      "risk_tier": 1,
+      "bay": 1,
+      "owner": "director",
+      "plan_ref": "docs/plans/active/001-foundation.md",
+      "acceptance_criteria": [
+        "AGENTS.md is <=100 lines and CLAUDE.md imports @AGENTS.md",
+        "ARCHITECTURE.md defines unidirectional crate dependency DAG",
+        ".claude/settings.json enforces protected-path deny rules and mki-hook wiring"
+      ]
+    },
+    {
+      "id": "MKI-002",
+      "phase": 1,
+      "title": "Implement mki-core domain schemas and mki-hook exit-code-2 binary",
+      "status": "done",
+      "risk_tier": 2,
+      "bay": 1,
+      "owner": "director",
+      "plan_ref": "docs/plans/active/001-foundation.md",
+      "acceptance_criteria": [
+        "mki-core compiles with zero I/O or UI dependencies",
+        "mki-hook detects protected-path git diffs and exits with code 2",
+        "cargo test and cargo clippy --all-targets -- -D warnings pass"
+      ]
+    },
+    {
+      "id": "MKI-003",
+      "phase": 1,
+      "title": "Implement mkid stub, mki CLI, and Tauri v2 walking skeleton",
+      "status": "done",
+      "risk_tier": 1,
+      "bay": 1,
+      "owner": "director",
+      "plan_ref": "docs/plans/active/001-foundation.md",
+      "acceptance_criteria": [
+        "mki doctor and mki check exit 0",
+        "apps/desktop builds cleanly and calls Rust health_ping IPC command",
+        "Sabotage verification test blocks TS cast, Rust unwrap, and protected-path edit"
+      ]
+    },
+    {
+      "id": "MKI-004",
+      "phase": 2,
+      "title": "Implement mkid local IPC server and worktree bay lifecycle manager",
+      "status": "todo",
+      "risk_tier": 2,
+      "bay": null,
+      "owner": "unassigned",
+      "plan_ref": null,
+      "acceptance_criteria": [
+        "mkid serves authenticated local IPC status and bay control commands",
+        "Worktree bays 1-3 create, inspect, and tear down cleanly via git worktree"
+      ]
+    },
+    {
+      "id": "MKI-005",
+      "phase": 2,
+      "title": "Implement PTY host adapter and external agent CLI boundary wrapper",
+      "status": "todo",
+      "risk_tier": 3,
+      "bay": null,
+      "owner": "unassigned",
+      "plan_ref": null,
+      "acceptance_criteria": [
+        "External CLI sessions run inside isolated worktree bays with telemetry capture",
+        "Evidence packets record git SHA, sensor results, and TCPAC metrics"
+      ]
+    }
+  ]
+}

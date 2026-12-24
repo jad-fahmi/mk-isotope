@@ -1,0 +1,47 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(tests/acceptance-hidden/**)",
+      "Write(tests/acceptance-hidden/**)",
+      "MultiEdit(tests/acceptance-hidden/**)",
+      "Edit(.agents/hooks/**)",
+      "Write(.agents/hooks/**)",
+      "MultiEdit(.agents/hooks/**)",
+      "Edit(.claude/settings.json)",
+      "Write(.claude/settings.json)",
+      "MultiEdit(.claude/settings.json)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git reset --hard*)",
+      "Bash(git clean -fd*)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mki-hook post-tool-use"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "mki-hook stop"
+          }
+        ]
+      }
+    ]
+  }
+}

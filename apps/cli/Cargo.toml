@@ -1,0 +1,17 @@
+[package]
+name = "mki-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "mki"
+path = "src/main.rs"
+
+[dependencies]
+mki-core.workspace = true
+mkid.workspace = true
+serde_json.workspace = true
+
+[lints]
+workspace = true

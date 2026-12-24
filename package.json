@@ -1,0 +1,17 @@
+{
+  "name": "mk-isotope",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.34.9",
+  "scripts": {
+    "lint": "oxlint -c .oxlintrc.json apps/desktop/src",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "build": "pnpm --filter @mki/desktop build",
+    "dev:desktop": "pnpm --filter @mki/desktop dev"
+  },
+  "devDependencies": {
+    "oxlint": "^1.0.0",
+    "typescript": "^5.8.2"
+  }
+}

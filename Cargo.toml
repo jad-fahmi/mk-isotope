@@ -1,0 +1,29 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/mki-core",
+  "crates/mki-hook",
+  "crates/mkid",
+  "apps/cli",
+  "apps/desktop/src-tauri",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+mki-core = { path = "crates/mki-core" }
+mkid = { path = "crates/mkid" }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"

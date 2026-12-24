@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript", "react", "import"],
+  "jsPlugins": ["./tools/oxlint/mki-anti-slop.mjs"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "typescript/no-explicit-any": "error",
+    "typescript/ban-ts-comment": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["@tauri-apps/*"],
+            "message": "Import Tauri APIs only inside apps/desktop/src/ipc/**."
+          },
+          {
+            "group": ["**/crates/**", "**/apps/cli/**", "**/tests/acceptance-hidden/**"],
+            "message": "Cross-layer import violates ARCHITECTURE.md."
+          }
+        ]
+      }
+    ],
+    "mki/no-double-assertion": "error",
+    "mki/no-unknown-boundaries": "error",
+    "mki/no-routine-comments": "error"
+  },
+  "overrides": [
+    {
+      "files": ["apps/desktop/src/ipc/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "group": ["**/crates/**", "**/apps/cli/**", "**/tests/acceptance-hidden/**"],
+                "message": "Cross-layer import violates ARCHITECTURE.md."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "ignorePatterns": ["**/dist/**", "**/node_modules/**", "**/target/**", "**/src-tauri/**"]
+}
